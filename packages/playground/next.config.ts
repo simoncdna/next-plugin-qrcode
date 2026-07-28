@@ -1,14 +1,6 @@
 import type { NextConfig } from "next";
-import { QRCodePlugin } from "next-plugin-qrcode";
+import { withQRCode } from "next-plugin-qrcode";
 
-const nextConfig: NextConfig = {
-	webpack: (config, { dev, isServer }) => {
-		if (dev && !isServer) {
-			config.plugins.push(new QRCodePlugin());
-		}
+const nextConfig: NextConfig = {};
 
-		return config;
-	},
-};
-
-export default nextConfig;
+export default withQRCode(nextConfig);
