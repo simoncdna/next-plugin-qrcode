@@ -43,7 +43,7 @@ You can pass options as a second argument:
 
 ```typescript
 export default withQRCode(nextConfig, {
-  port: 3000,  // custom port (default: --port/-p flag, process.env.PORT, or 3000)
+  port: 3000,  // custom port (default: the actual dev server port, auto-detected)
   path: ''     // custom path (default: '')
 });
 ```

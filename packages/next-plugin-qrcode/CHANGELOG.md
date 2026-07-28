@@ -5,8 +5,8 @@
 ### Features
 
 - Add `withQRCode` config wrapper — works with both webpack and Turbopack, no bundler integration required
-- Auto-detect dev server port from `--port`/`-p` CLI flags in addition to `PORT` env variable
-- Print QR code only once even when the Next.js config is evaluated multiple times
+- Auto-detect the actual dev server port (including automatic fallback when the requested port is in use)
+- Print QR code only once, even though Next.js evaluates the config in several processes
 
 ### Deprecations
 

@@ -7,24 +7,25 @@ import { QRCodePluginOptions } from './type';
 const DEFAULT_PORT = 3000;
 const PRINTED_FLAG = 'NEXT_PLUGIN_QRCODE_PRINTED';
 
-function isDevServer(): boolean {
-	return process.argv.includes('dev');
+/**
+ * The Next.js config is evaluated in several processes (dev server,
+ * CLI parent, telemetry). Only the dev server process (start-server.js)
+ * runs at startup and knows the actual port: Next.js spawns it with
+ * NODE_ENV=development, NEXT_PRIVATE_WORKER set, and PORT set to the
+ * port really in use — including automatic fallback when the requested
+ * port is taken. The other processes have 'dev' in argv but evaluate
+ * the config on shutdown, so they must not print.
+ */
+function isDevServerProcess(): boolean {
+	return (
+		process.env.NODE_ENV === 'development' &&
+		process.env.NEXT_PRIVATE_WORKER !== undefined
+	);
 }
 
 function resolvePort(optionPort?: number): number {
 	if (optionPort !== undefined) {
 		return optionPort;
-	}
-
-	const argv = process.argv;
-	const flagIndex = argv.findIndex((arg) => arg === '--port' || arg === '-p');
-	if (flagIndex !== -1 && argv[flagIndex + 1]) {
-		return Number(argv[flagIndex + 1]);
-	}
-
-	const inlineFlag = argv.find((arg) => arg.startsWith('--port='));
-	if (inlineFlag) {
-		return Number(inlineFlag.slice('--port='.length));
 	}
 
 	if (process.env.PORT) {
@@ -62,7 +63,7 @@ export function withQRCode<T extends object>(
 	validatePort(port);
 	validatePath(path);
 
-	if (isDevServer() && !process.env[PRINTED_FLAG]) {
+	if (isDevServerProcess() && !process.env[PRINTED_FLAG]) {
 		process.env[PRINTED_FLAG] = '1';
 
 		const ip = getLocalIP();
