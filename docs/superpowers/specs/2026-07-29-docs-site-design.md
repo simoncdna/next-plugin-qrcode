@@ -140,6 +140,9 @@ démarrage du dev server.
 
 ## Hors scope
 
+- Recherche plein texte dans la palette (index limite aux titres et
+  sections ; extension envisagee mais reportee)
+
 - Recherche plein texte dans les docs, versioning des docs, i18n
 - E2e / tests visuels
 - Contenu marketing au-delà de la landing (blog, etc.)
