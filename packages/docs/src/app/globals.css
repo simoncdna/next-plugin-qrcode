@@ -20,8 +20,8 @@
 	--rule: #26272c;
 	--surface: #101013;
 	/* Same hue lifted for the dark ground: #006bff lands at 4.24:1 there, under
-	   AA for 14px text, where this reaches 6.07:1. */
-	--accent: #3291ff;
+	   AA for 14px text, where this reaches 7.74:1. */
+	--accent: #47a8ff;
 	color-scheme: dark;
 }
 
