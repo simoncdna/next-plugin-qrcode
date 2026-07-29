@@ -1,3 +1,4 @@
+// Mirrored in packages/docs/src/lib/demo.ts — keep in sync.
 export function validatePort(port: number): void {
 	if (!Number.isInteger(port)) {
 		throw new Error(`Invalid port: ${port}. Port must be an integer.`);

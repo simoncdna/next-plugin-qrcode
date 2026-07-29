@@ -1,0 +1,23 @@
+export const metadata = { title: "Installation" };
+
+# Installation
+
+Install the package as a dev dependency:
+
+```bash
+npm install --save-dev next-plugin-qrcode
+```
+
+Or with pnpm / yarn / bun:
+
+```bash
+pnpm add -D next-plugin-qrcode
+yarn add -D next-plugin-qrcode
+bun add -d next-plugin-qrcode
+```
+
+## Requirements
+
+- Next.js `>= 13`
+- Works with both **webpack** and **Turbopack**. The QR code is printed when your
+  Next.js config is evaluated, so no bundler integration is needed.

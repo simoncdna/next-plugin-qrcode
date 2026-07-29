@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Light = marie-portfolio, dark = portfoliov3 (spec §Design system) */
+:root {
+	--background: #ffffff;
+	--foreground: #171717;
+	--muted: rgba(23, 23, 23, 0.62);
+	--rule: #dedede;
+	--surface: #fafafa;
+	/* Next.js blue — borrowed for the current page in the docs menu, the one
+	   place this design uses colour instead of value. 4.62:1 on white. */
+	--accent: #006bff;
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	--background: #0c0c0e;
+	--foreground: #faf6f1;
+	--muted: #7c7d86;
+	--rule: #26272c;
+	--surface: #101013;
+	/* Same hue lifted for the dark ground: #006bff lands at 4.24:1 there, under
+	   AA for 14px text, where this reaches 7.74:1. */
+	--accent: #47a8ff;
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-rule: var(--rule);
+	--color-surface: var(--surface);
+	--color-accent: var(--accent);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+	body {
+		margin: 0;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans), system-ui, sans-serif;
+		line-height: 1.6;
+	}
+
+	:focus-visible {
+		outline: 1px solid var(--foreground);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	/* Call-to-action link: a static rule underneath, and the arrow steps to the
+	   right on hover. The movement is the arrow's alone. */
+	.cta-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-bottom: 0.25rem;
+		border-bottom: 1px solid var(--foreground);
+	}
+	.cta-arrow {
+		transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.cta-link:hover .cta-arrow,
+	.cta-link:focus-visible .cta-arrow {
+		transform: translateX(0.25rem);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cta-arrow {
+			transition-duration: 1ms;
+		}
+	}
+
+	/* Small uppercase mono label */
+	.mono-label {
+		font-family: var(--font-mono), monospace;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		font-size: 0.6875rem;
+		color: var(--muted);
+	}
+
+	/* Shiki dual theme — variables emitted with defaultColor: false */
+	.shiki,
+	.shiki span {
+		color: var(--shiki-light);
+	}
+	[data-theme="dark"] .shiki,
+	[data-theme="dark"] .shiki span {
+		color: var(--shiki-dark);
+	}
+	.shiki {
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		padding: 1rem 1.25rem;
+		overflow-x: auto;
+		font-family: var(--font-mono), monospace;
+		font-size: 0.875rem;
+	}
+	.shiki span {
+		font-style: var(--shiki-light-font-style, normal);
+	}
+	[data-theme="dark"] .shiki span {
+		font-style: var(--shiki-dark-font-style, normal);
+	}
+
+	/* Docs MDX prose */
+	.docs-prose h1 {
+		font-size: 2rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		margin: 0 0 1.5rem;
+	}
+	.docs-prose h2 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		margin: 2.5rem 0 0.75rem;
+	}
+	.docs-prose h3 {
+		font-size: 1rem;
+		font-weight: 600;
+		margin: 1.75rem 0 0.5rem;
+	}
+	.docs-prose p,
+	.docs-prose li {
+		font-size: 0.9375rem;
+		color: var(--muted);
+	}
+	.docs-prose p {
+		margin-block: 1rem;
+	}
+
+	/* Components dropped inside .docs-prose (the terminal demo) opt out of prose
+	   typography: .docs-prose's direct rules beat inherited color/size otherwise.
+	   Covers the tags the terminal contains today and that carry no utility
+	   classes of their own; extend it if new markup goes in there. */
+	.docs-prose .not-prose p,
+	.docs-prose .not-prose code {
+		color: inherit;
+		font-size: inherit;
+	}
+	.docs-prose .not-prose code {
+		background: none;
+		border: 0;
+		padding: 0;
+	}
+	.docs-prose ul,
+	.docs-prose ol {
+		list-style: disc;
+		padding-left: 1.25rem;
+		margin-block: 1rem;
+	}
+	.docs-prose ol {
+		list-style: decimal;
+	}
+	.docs-prose li {
+		margin-block: 0.25rem;
+	}
+	.docs-prose a {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.docs-prose code:not(pre code) {
+		font-family: var(--font-mono), monospace;
+		font-size: 0.85em;
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 3px;
+		padding: 0.1em 0.35em;
+	}
+	.docs-prose pre {
+		margin-block: 1.25rem;
+	}
+	.docs-prose table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+		margin-block: 1.25rem;
+	}
+	.docs-prose th {
+		text-align: left;
+		font-weight: 500;
+		border-bottom: 1px solid var(--rule);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+	}
+	.docs-prose td {
+		border-bottom: 1px solid var(--rule);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+		color: var(--muted);
+	}
+}
