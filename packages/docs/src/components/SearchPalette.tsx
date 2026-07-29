@@ -117,7 +117,7 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 				<span className="hidden h-5 items-center justify-center gap-[0.5px] rounded border border-rule bg-background px-1 font-mono text-[10px] leading-none tracking-[-0.06em] sm:inline-flex">
 					{isMac === null ? null : isMac ? (
 						<>
-							<span className="text-[13px] leading-none">⌘</span>
+							<span className="text-[15px] leading-none">⌘</span>
 							<span className="leading-none">K</span>
 						</>
 					) : (
