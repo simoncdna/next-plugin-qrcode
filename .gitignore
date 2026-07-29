@@ -27,3 +27,6 @@ pnpm-lock.yaml
 .DS_Store
 ._.DS_Store
 .superpowers/
+
+# git worktrees
+.worktrees
