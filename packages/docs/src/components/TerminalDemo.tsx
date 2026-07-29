@@ -79,11 +79,11 @@ export function TerminalDemo() {
 								<p className="m-0 text-[#22d3ee]">{url}</p>
 								{qrError !== null ? (
 									<p className="m-0 mt-2 text-[#f87171]">Error: {qrError}</p>
-								) : (
+								) : qr !== "" ? (
 									<pre aria-hidden="true" className="m-0 mt-2 text-[11px] leading-[1.05]">
 										{qr}
 									</pre>
-								)}
+								) : null}
 							</>
 						)}
 					</div>

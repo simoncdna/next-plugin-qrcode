@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 	<style>
-		.ink { fill: #171717; }
-		.ink-ring { fill: none; stroke: #171717; stroke-width: 1.6; }
+		.ink { fill: #737373; }
+		.ink-ring { fill: none; stroke: #737373; stroke-width: 1.6; }
 		@media (prefers-color-scheme: dark) {
 			.ink { fill: #faf6f1; }
 			.ink-ring { stroke: #faf6f1; }

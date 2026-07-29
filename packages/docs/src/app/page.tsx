@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
 	return (
-		<main className="mx-auto max-w-5xl px-6">
+		<main className="mx-auto w-full max-w-5xl px-6">
 			<section className="py-24 md:py-36">
 				<p className="mono-label mb-6">next dev, on your phone</p>
 				<h1 className="max-w-2xl text-5xl font-semibold tracking-tight md:text-6xl">
