@@ -33,13 +33,13 @@ export function DocsPager() {
 			{/* The label sits above the title and shares its left edge, so the
 			    chevron hangs outside the text column on both sides. */}
 			{previous ? (
-				<Link href={previous.href} className="flex items-center gap-2">
-					<svg {...CHEVRON}>
-						<path d="m15 18-6-6 6-6" />
-					</svg>
-					<span className="flex flex-col items-end">
-						<span className="text-sm text-muted">Previous</span>
-						<span className="font-semibold">{previous.label}</span>
+				<Link href={previous.href} className="flex flex-col items-end gap-1">
+					<span className="text-xs text-muted">Previous</span>
+					<span className="flex items-center gap-2 font-semibold">
+						<svg {...CHEVRON}>
+							<path d="m15 18-6-6 6-6" />
+						</svg>
+						{previous.label}
 					</span>
 				</Link>
 			) : (
@@ -48,14 +48,14 @@ export function DocsPager() {
 			)}
 
 			{next ? (
-				<Link href={next.href} className="flex items-center gap-2">
-					<span className="flex flex-col">
-						<span className="text-sm text-muted">Next</span>
-						<span className="font-semibold">{next.label}</span>
+				<Link href={next.href} className="flex flex-col items-start gap-1">
+					<span className="text-xs text-muted">Next</span>
+					<span className="flex items-center gap-2 font-semibold">
+						{next.label}
+						<svg {...CHEVRON}>
+							<path d="m9 18 6-6-6-6" />
+						</svg>
 					</span>
-					<svg {...CHEVRON}>
-						<path d="m9 18 6-6-6-6" />
-					</svg>
 				</Link>
 			) : (
 				<span />
