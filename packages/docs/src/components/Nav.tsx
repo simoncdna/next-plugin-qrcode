@@ -7,7 +7,7 @@ const NPM_URL = "https://www.npmjs.com/package/next-plugin-qrcode";
 export function Nav() {
 	return (
 		<header className="border-b border-rule">
-			<nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+			<nav className="flex w-full items-center justify-between px-6 py-4">
 				<Link href="/" className="shrink-0 whitespace-nowrap font-mono text-sm font-medium">
 					next-plugin-qrcode
 				</Link>
