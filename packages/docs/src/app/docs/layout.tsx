@@ -13,7 +13,9 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
 			</aside>
 			{/* The pager is a sibling of the prose, not a child: .docs-prose styles
 			    every anchor with an underline, which is not what this navigation is. */}
-			<div className="min-w-0 max-w-[720px] flex-1 px-6 py-8 pb-24 md:px-10 md:py-12">
+			{/* 840px keeps the longest code line on the Options page (81 chars) from
+			    scrolling horizontally, with a few characters of slack. */}
+			<div className="min-w-0 max-w-[840px] flex-1 px-6 py-8 pb-24 md:px-10 md:py-12">
 				<article className="docs-prose">{children}</article>
 				<DocsPager />
 			</div>
