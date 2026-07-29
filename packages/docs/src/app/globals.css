@@ -83,6 +83,32 @@
 		color: var(--muted);
 	}
 
+	/* Code block chrome: a header strip carrying the language and the copy
+	   button, with the code underneath. The frame moves here from .shiki so the
+	   two read as one box. */
+	.code-block {
+		margin-block: 1.25rem;
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		background: var(--surface);
+		/* Keeps the horizontally scrolling code inside the rounded corners. */
+		overflow: hidden;
+	}
+	.code-block-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.5rem 1rem;
+		border-bottom: 1px solid var(--rule);
+	}
+	.code-block .shiki {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+	}
+
 	/* Shiki dual theme — variables emitted with defaultColor: false */
 	.shiki,
 	.shiki span {

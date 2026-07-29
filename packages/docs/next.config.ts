@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+import { SHIKI_OPTIONS } from "./src/lib/shiki-options";
 
 // The pnpm workspace root, not this package's own directory: pnpm's
 // node_modules symlinks (e.g. node_modules/next) resolve up through
@@ -26,13 +27,7 @@ const withMDX = createMDX({
 		remarkPlugins: ["remark-gfm"],
 		rehypePlugins: [
 			"rehype-slug",
-			[
-				"@shikijs/rehype",
-				{
-					themes: { light: "github-light", dark: "github-dark" },
-					defaultColor: false,
-				},
-			],
+			["@shikijs/rehype", SHIKI_OPTIONS],
 		],
 	},
 });
