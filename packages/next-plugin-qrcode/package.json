@@ -3,7 +3,7 @@
 	"description": "Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack",
 	"version": "0.2.0",
 	"license": "MIT",
-	"author": "simoncdn",
+	"author": "simoncdna",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"files": [
@@ -18,7 +18,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/simoncdn/next-plugin-qrcode.git",
+		"url": "git+https://github.com/simoncdna/next-plugin-qrcode.git",
 		"directory": "packages/next-plugin-qrcode"
 	},
 	"peerDependencies": {
@@ -35,9 +35,9 @@
 		"vitest": "^4.0.14",
 		"webpack": "^5.0.0"
 	},
-	"homepage": "https://github.com/simoncdn/next-plugin-qrcode#readme",
+	"homepage": "https://github.com/simoncdna/next-plugin-qrcode#readme",
 	"bugs": {
-		"url": "https://github.com/simoncdn/next-plugin-qrcode/issues"
+		"url": "https://github.com/simoncdna/next-plugin-qrcode/issues"
 	},
 	"keywords": [
 		"next",
