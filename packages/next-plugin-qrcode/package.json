@@ -1,6 +1,6 @@
 {
 	"name": "next-plugin-qrcode",
-	"description": "Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack",
+	"description": "Show a QR code in the terminal when the Next.js dev server starts \u2014 works with webpack and Turbopack",
 	"version": "0.3.0",
 	"license": "MIT",
 	"author": "simoncdna",
@@ -11,6 +11,7 @@
 	],
 	"scripts": {
 		"build": "tsc",
+		"typecheck": "tsc -p tsconfig.test.json --noEmit",
 		"dev": "tsc --watch",
 		"test": "vitest",
 		"test:ui": "vitest --ui",

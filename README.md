@@ -43,10 +43,10 @@ You can pass options as a second argument. Everything below is optional — the 
 
 ```typescript
 export default withQRCode(nextConfig, {
-  port: 3000, // custom port (default: the actual dev server port, auto-detected)
-  // path: '/admin',   // custom path — always wins over nextConfig.basePath when set (default: nextConfig.basePath, or '' if that's also unset)
-  // host: '10.0.0.9', // bare hostname or IP to use instead of the auto-detected local IP — no protocol prefix (default: auto-detected)
-  // https: true,      // print the URL with https:// instead of http:// — the port is still always appended to the URL (default: false)
+  // port: 3000,      // custom port (default: the actual dev server port, auto-detected)
+  // path: '/admin',   // custom path, always wins over nextConfig.basePath when set (default: nextConfig.basePath, or '' if that's also unset)
+  // host: '10.0.0.9', // bare hostname or IP instead of the auto-detected local IP, no protocol prefix (default: auto-detected)
+  // https: true,      // print the URL with https:// instead of http://; the port is still always appended (default: false)
   // enabled: !process.env.CI, // set to false to fully disable the plugin, skipping option validation entirely (default: true)
 });
 ```

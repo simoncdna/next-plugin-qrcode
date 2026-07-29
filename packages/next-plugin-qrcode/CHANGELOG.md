@@ -4,6 +4,8 @@
 
 ### Features
 
+- Export the `WithQRCodeOptions` type for TypeScript consumers
+
 - Add `host` option to use a custom host/IP in the printed URL instead of the auto-detected local IP
 - Add `https` option to print the URL with `https://` instead of `http://` (default `false`)
 - Add `enabled` option to fully disable the plugin — skips validation and printing (e.g. `enabled: !process.env.CI`)
