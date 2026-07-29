@@ -1,16 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-	<style>
-		.ink { fill: #737373; }
-		.ink-ring { fill: none; stroke: #737373; stroke-width: 1.6; }
-		@media (prefers-color-scheme: dark) {
-			.ink { fill: #faf6f1; }
-			.ink-ring { stroke: #faf6f1; }
-		}
-	</style>
-	<rect class="ink-ring" x="1" y="1" width="7" height="7" />
-	<rect class="ink" x="3" y="3" width="3" height="3" />
-	<rect class="ink-ring" x="16" y="1" width="7" height="7" />
-	<rect class="ink" x="18" y="3" width="3" height="3" />
-	<rect class="ink-ring" x="1" y="16" width="7" height="7" />
-	<rect class="ink" x="3" y="18" width="3" height="3" />
+	<!-- The mark carries its own plate so it renders identically on light and
+	     dark tab strips: most browsers rasterize SVG favicons without media
+	     query support, so a transparent icon can't adapt to the background. -->
+	<rect width="24" height="24" rx="5" fill="#171717" />
+	<g fill="#ffffff">
+		<rect x="5" y="5" width="5" height="5" />
+		<rect x="14" y="5" width="5" height="5" />
+		<rect x="5" y="14" width="5" height="5" />
+		<rect x="14" y="14" width="2" height="2" />
+		<rect x="17" y="17" width="2" height="2" />
+	</g>
 </svg>
