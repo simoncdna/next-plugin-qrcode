@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const ENTRIES = [
-	{ href: "/docs/installation", label: "Installation" },
-	{ href: "/docs/usage", label: "Usage" },
-	{ href: "/docs/options", label: "Options" },
-	{ href: "/docs/demo", label: "Demo" },
-	{ href: "/docs/changelog", label: "Changelog" },
-];
+import { DOCS_ENTRIES } from "@/lib/docs-nav";
 
 export function Sidebar() {
 	const pathname = usePathname();
@@ -19,7 +12,7 @@ export function Sidebar() {
 			aria-label="Docs"
 			className="flex gap-1 max-md:-mx-6 max-md:overflow-x-auto max-md:scroll-px-6 max-md:px-6 md:flex-col"
 		>
-			{ENTRIES.map(({ href, label }) => {
+			{DOCS_ENTRIES.map(({ href, label }) => {
 				const active = pathname === href;
 				return (
 					<Link

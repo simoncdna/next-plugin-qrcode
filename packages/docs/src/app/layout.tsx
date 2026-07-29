@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DevMenu } from "@/components/DevMenu";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
@@ -43,6 +44,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 				<Nav />
 				<div className="flex flex-1 flex-col">{children}</div>
 				<Footer />
+				{/* Statically false in a production build, so the component and its
+				    markup are dropped from the bundle entirely. */}
+				{process.env.NODE_ENV === "development" && <DevMenu />}
 			</body>
 		</html>
 	);

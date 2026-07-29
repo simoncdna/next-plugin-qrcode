@@ -1,3 +1,4 @@
+import { DocsPager } from "@/components/DocsPager";
 import { Sidebar } from "@/components/Sidebar";
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
 			</aside>
 			<article className="docs-prose min-w-0 max-w-[720px] flex-1 px-6 py-8 pb-24 md:px-10 md:py-12">
 				{children}
+				<DocsPager />
 			</article>
 		</div>
 	);
