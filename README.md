@@ -39,15 +39,15 @@ npm run dev
 
 ## Configuration
 
-You can pass options as a second argument:
+You can pass options as a second argument. Everything below is optional — the commented-out lines show the non-default options, so this block is safe to copy-paste as-is:
 
 ```typescript
 export default withQRCode(nextConfig, {
-  port: 3000,    // custom port (default: the actual dev server port, auto-detected)
-  path: '',      // custom path (default: nextConfig.basePath, or '' if that's also unset)
-  host: '',      // custom host/IP to use instead of the auto-detected local IP (default: auto-detected)
-  https: false,  // print the URL with https:// instead of http:// (default: false)
-  enabled: true, // set to false to fully disable the plugin, e.g. `enabled: !process.env.CI` (default: true)
+  port: 3000, // custom port (default: the actual dev server port, auto-detected)
+  // path: '/admin',   // custom path — always wins over nextConfig.basePath when set (default: nextConfig.basePath, or '' if that's also unset)
+  // host: '10.0.0.9', // bare hostname or IP to use instead of the auto-detected local IP — no protocol prefix (default: auto-detected)
+  // https: true,      // print the URL with https:// instead of http:// — the port is still always appended to the URL (default: false)
+  // enabled: !process.env.CI, // set to false to fully disable the plugin, skipping option validation entirely (default: true)
 });
 ```
 
