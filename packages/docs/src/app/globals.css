@@ -100,6 +100,14 @@
 	.docs-prose p {
 		margin-block: 1rem;
 	}
+
+	/* Components dropped inside .docs-prose (the terminal demo) opt out of prose
+	   typography: .docs-prose's direct rules beat inherited color/size otherwise. */
+	.docs-prose .not-prose p,
+	.docs-prose .not-prose li {
+		color: inherit;
+		font-size: inherit;
+	}
 	.docs-prose ul,
 	.docs-prose ol {
 		list-style: disc;
