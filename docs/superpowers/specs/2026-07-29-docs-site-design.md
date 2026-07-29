@@ -123,8 +123,23 @@ démarrage du dev server.
 - Le site fera l'objet de sa propre PR vers `main`
 - Déploiement Vercel : projet pointé sur le repo, root directory `packages/docs`
 
+## Recherche (⌘K)
+
+- Palette de commande (`cmdk`), ouverte par `⌘K` / `Ctrl K` ou un bouton dans
+  le `Nav` — le raccourci n'intercepte pas la frappe quand le focus est déjà
+  dans un champ de la page (ex. les inputs `port`/`path` de la demo)
+- Portée volontairement restreinte : titres de page + titres de section
+  (`##`/`###`), pas de recherche plein texte
+- Index construit au build à partir des fichiers réels (pages MDX,
+  `CHANGELOG.md`) plutôt que maintenu à la main, pour ne pas driver ; les
+  ancres utilisent `github-slugger` (même lib que `rehype-slug`) pour rester
+  cohérentes avec les ids réellement injectés dans le HTML
+- Le changelog grossissant sans fin, seules les sous-sections des 3 versions
+  les plus récentes sont indexées (l'entrée de page "Changelog" reste, elle,
+  toujours présente)
+
 ## Hors scope
 
-- Recherche dans les docs, versioning des docs, i18n
+- Recherche plein texte dans les docs, versioning des docs, i18n
 - E2e / tests visuels
 - Contenu marketing au-delà de la landing (blog, etc.)
