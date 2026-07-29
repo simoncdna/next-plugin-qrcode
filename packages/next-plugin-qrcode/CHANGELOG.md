@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (2026-07-29)
+
+### Features
+
+- Export the `WithQRCodeOptions` type for TypeScript consumers
+
+- Add `host` option to use a custom host/IP in the printed URL instead of the auto-detected local IP
+- Add `https` option to print the URL with `https://` instead of `http://` (default `false`)
+- Add `enabled` option to fully disable the plugin — skips validation and printing (e.g. `enabled: !process.env.CI`)
+- Default `path` to `nextConfig.basePath` when `options.path` is not set, so apps with a configured base path no longer need to repeat it
+
 ## 0.2.0 (2026-07-28)
 
 ### Features

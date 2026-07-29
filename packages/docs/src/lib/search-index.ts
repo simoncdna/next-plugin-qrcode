@@ -6,7 +6,7 @@ import { CHANGELOG_PATH } from "./changelog";
 export type SearchEntry = {
 	/** The result row label. */
 	title: string;
-	/** "/docs/options" or "/docs/options#example-with-a-custom-path". */
+	/** "/docs/options" or "/docs/options#host-and-https". */
 	href: string;
 	/** Owning page, e.g. "Options" — used as the result group heading. */
 	page: string;

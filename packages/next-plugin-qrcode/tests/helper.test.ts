@@ -146,5 +146,20 @@ describe('network utils', () => {
 			const url = buildURL('192.168.1.100', 3000, '/admin/dashboard');
 			expect(url).toBe('http://192.168.1.100:3000/admin/dashboard');
 		});
+
+		it('should default to http protocol when not specified', () => {
+			const url = buildURL('192.168.1.100', 3000, '');
+			expect(url).toBe('http://192.168.1.100:3000');
+		});
+
+		it('should use https protocol when specified', () => {
+			const url = buildURL('192.168.1.100', 3000, '', 'https');
+			expect(url).toBe('https://192.168.1.100:3000');
+		});
+
+		it('should use https protocol with a path', () => {
+			const url = buildURL('10.0.0.9', 4555, '/dashboard', 'https');
+			expect(url).toBe('https://10.0.0.9:4555/dashboard');
+		});
 	});
 });

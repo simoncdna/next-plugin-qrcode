@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validatePort, validatePath } from '../src/utils/validation';
+import { validatePort, validatePath, validateHost } from '../src/utils/validation';
 
 describe('validation utils', () => {
 	describe('validatePort', () => {
@@ -44,6 +44,25 @@ describe('validation utils', () => {
 			expect(() => validatePath(null as any)).toThrow('Invalid path: null. Path must be a string.');
 			expect(() => validatePath(undefined as any)).toThrow('Invalid path: undefined. Path must be a string.');
 			expect(() => validatePath({} as any)).toThrow('Invalid path: [object Object]. Path must be a string.');
+		});
+	});
+
+	describe('validateHost', () => {
+		it('should accept undefined host (option not provided)', () => {
+			expect(() => validateHost(undefined)).not.toThrow();
+		});
+
+		it('should accept a non-empty string host', () => {
+			expect(() => validateHost('10.0.0.9')).not.toThrow();
+			expect(() => validateHost('localhost')).not.toThrow();
+		});
+
+		it('should reject an empty string host', () => {
+			expect(() => validateHost('')).toThrow('Invalid host: . Host must be a non-empty string.');
+		});
+
+		it('should reject a non-string host', () => {
+			expect(() => validateHost(123 as any)).toThrow('Invalid host: 123. Host must be a non-empty string.');
 		});
 	});
 });

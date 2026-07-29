@@ -4,6 +4,8 @@ Show QR code on Next.js dev server start.
 
 Works with both **webpack** and **Turbopack** — the QR code is printed when your Next.js config is evaluated, so no bundler integration is needed.
 
+**Docs & demo:** https://next-plugin-qrcode.vercel.app
+
 > Inspired by [vite-plugin-qrcode](https://github.com/svitejs/vite-plugin-qrcode) for Vite.
 
 ## Installation
@@ -37,14 +39,19 @@ npm run dev
 
 ## Configuration
 
-You can pass options as a second argument:
+You can pass options as a second argument. Everything below is optional — the commented-out lines show the non-default options, so this block is safe to copy-paste as-is:
 
 ```typescript
 export default withQRCode(nextConfig, {
-  port: 3000,  // custom port (default: the actual dev server port, auto-detected)
-  path: ''     // custom path (default: '')
+  // port: 3000,      // custom port (default: the actual dev server port, auto-detected)
+  // path: '/admin',   // custom path, always wins over nextConfig.basePath when set (default: nextConfig.basePath, or '' if that's also unset)
+  // host: '10.0.0.9', // bare hostname or IP instead of the auto-detected local IP, no protocol prefix (default: auto-detected)
+  // https: true,      // print the URL with https:// instead of http://; the port is still always appended (default: false)
+  // enabled: !process.env.CI, // set to false to fully disable the plugin, skipping option validation entirely (default: true)
 });
 ```
+
+> `path` defaults to your Next.js config's `basePath` when set, so apps that already configure `basePath` don't need to repeat it here. Passing `path` explicitly always takes priority over `basePath`.
 
 ### Example with custom path
 
@@ -55,11 +62,20 @@ export default withQRCode(nextConfig, {
 });
 ```
 
+### Example with host and https
+
+```typescript
+export default withQRCode(nextConfig, {
+  host: '10.0.0.9',
+  https: true
+});
+```
+
 ## Packages
 
 | Package | Version | Changelog |
 | --- | --- | --- |
-| next-plugin-qrcode | 0.2.0 | [Changelog](./packages/next-plugin-qrcode/CHANGELOG.md) |
+| next-plugin-qrcode | 0.3.0 | [Changelog](./packages/next-plugin-qrcode/CHANGELOG.md) |
 
 ## Development
 

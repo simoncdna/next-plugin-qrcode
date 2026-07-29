@@ -44,6 +44,23 @@ describe("buildURL", () => {
 	it("adds a missing leading slash", () => {
 		expect(buildURL(DEMO_IP, 3000, "admin")).toBe(`http://${DEMO_IP}:3000/admin`);
 	});
+
+	it("defaults to http when protocol is not specified", () => {
+		expect(buildURL(DEMO_IP, 3000, "")).toBe(`http://${DEMO_IP}:3000`);
+	});
+
+	it("uses https when protocol is specified", () => {
+		expect(buildURL(DEMO_IP, 3000, "", "https")).toBe(`https://${DEMO_IP}:3000`);
+	});
+
+	it("keeps the plugin's buildURL signature in sync", async () => {
+		const { readFile } = await import("node:fs/promises");
+		const source = await readFile(
+			new URL("../../../next-plugin-qrcode/src/utils/helper.ts", import.meta.url),
+			"utf8",
+		);
+		expect(source).toContain("protocol: 'http' | 'https' = 'http'");
+	});
 });
 
 describe("toHalfBlocks", () => {
