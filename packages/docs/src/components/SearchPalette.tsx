@@ -114,7 +114,7 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 				    cell, which reads as a gap between the modifier and the key. */}
 				{/* The mono face gives every glyph a full cell, so the negative tracking
 				    cancels those side bearings and the gap is then the real spacing. */}
-				<span className="hidden h-5 items-center justify-center gap-[0.5px] rounded border border-rule bg-background px-1 font-mono text-[10px] leading-none tracking-[-0.06em] sm:inline-flex">
+				<span className="hidden h-5 items-center justify-center gap-px rounded border border-rule bg-background px-1 font-mono text-[10px] leading-none tracking-[-0.06em] sm:inline-flex">
 					{isMac === null ? null : isMac ? (
 						<>
 							<span className="text-[15px] leading-none">⌘</span>
