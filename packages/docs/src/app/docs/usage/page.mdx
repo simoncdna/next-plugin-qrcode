@@ -27,3 +27,30 @@ same network.
 
 Try it live in the [demo](/docs/demo), or tune the URL with
 [options](/docs/options).
+
+## Why a config wrapper and not a bundler plugin
+
+Turbopack is written in Rust, and Next.js is explicit about what that costs:
+plugins have to be described by name so Rust can load them, because
+[JavaScript functions can't be passed to Rust](https://nextjs.org/docs/app/guides/mdx#using-plugins-with-turbopack).
+That is why remark and rehype plugins are configured as strings under Turbopack:
+
+```ts
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-gfm"],
+    rehypePlugins: [["rehype-katex", { strict: true }]],
+  },
+});
+```
+
+A webpack plugin is the opposite of that — a JavaScript class with an `apply()`
+method, handed to the bundler as a live object. There is no way to pass one to
+Turbopack, so a QR code printed from inside the bundler would work under
+`next dev --webpack` and silently do nothing under Turbopack.
+
+`withQRCode` sidesteps the boundary instead of trying to cross it. Your
+`next.config.ts` is evaluated by Node before either bundler starts, so the
+plugin prints the QR code there and returns your config untouched. Nothing is
+registered with webpack, nothing has to be serialized for Turbopack, and the
+same code path runs for both.

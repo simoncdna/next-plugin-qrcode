@@ -26,10 +26,8 @@ export function Sidebar() {
 						key={href}
 						href={href}
 						aria-current={active ? "page" : undefined}
-						className={`whitespace-nowrap rounded border px-3 py-1.5 text-sm transition-colors ${
-							active
-								? "border-rule bg-surface text-foreground"
-								: "border-transparent text-muted hover:text-foreground"
+						className={`whitespace-nowrap py-1.5 text-sm transition-colors max-md:px-3 ${
+							active ? "font-medium text-accent" : "text-muted hover:text-foreground"
 						}`}
 					>
 						{label}

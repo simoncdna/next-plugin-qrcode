@@ -7,6 +7,9 @@
 	--muted: rgba(23, 23, 23, 0.62);
 	--rule: #dedede;
 	--surface: #fafafa;
+	/* Next.js blue — borrowed for the current page in the docs menu, the one
+	   place this design uses colour instead of value. 4.62:1 on white. */
+	--accent: #006bff;
 	color-scheme: light;
 }
 
@@ -16,6 +19,9 @@
 	--muted: #7c7d86;
 	--rule: #26272c;
 	--surface: #101013;
+	/* Same hue lifted for the dark ground: #006bff lands at 4.24:1 there, under
+	   AA for 14px text, where this reaches 6.07:1. */
+	--accent: #3291ff;
 	color-scheme: dark;
 }
 
@@ -25,6 +31,7 @@
 	--color-muted: var(--muted);
 	--color-rule: var(--rule);
 	--color-surface: var(--surface);
+	--color-accent: var(--accent);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
 }
