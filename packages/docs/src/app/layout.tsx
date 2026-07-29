@@ -8,9 +8,19 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-	title: "next-plugin-qrcode",
+	metadataBase: new URL("https://next-plugin-qrcode.vercel.app"),
+	title: {
+		default: "next-plugin-qrcode",
+		template: "%s — next-plugin-qrcode",
+	},
 	description:
 		"Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack.",
+	openGraph: {
+		title: "next-plugin-qrcode",
+		description:
+			"Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack.",
+		type: "website",
+	},
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -29,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 			</head>
 			<body className="flex min-h-dvh flex-col">
 				<Nav />
-				<div className="flex-1">{children}</div>
+				<div className="flex flex-1 flex-col">{children}</div>
 				<Footer />
 			</body>
 		</html>

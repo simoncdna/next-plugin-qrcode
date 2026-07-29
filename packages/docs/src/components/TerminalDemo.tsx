@@ -16,6 +16,7 @@ export function TerminalDemo() {
 
 	useEffect(() => {
 		if (url === null) return;
+		setQrError(null);
 		const id = setTimeout(() => {
 			try {
 				setQr(toHalfBlocks(QRCode.create(url).modules).trimEnd());
@@ -46,7 +47,7 @@ export function TerminalDemo() {
 						className="w-32 rounded border border-rule bg-surface px-3 py-1.5 font-mono text-sm outline-none focus:border-foreground"
 					/>
 				</label>
-				<label className="flex min-w-0 flex-1 flex-col gap-2">
+				<label className="flex min-w-0 max-w-sm flex-1 flex-col gap-2">
 					<span className="mono-label">path</span>
 					<input
 						value={path}

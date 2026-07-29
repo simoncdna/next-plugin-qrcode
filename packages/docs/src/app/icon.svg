@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+	<style>
+		.ink { fill: #171717; }
+		.ink-ring { fill: none; stroke: #171717; stroke-width: 1.6; }
+		@media (prefers-color-scheme: dark) {
+			.ink { fill: #faf6f1; }
+			.ink-ring { stroke: #faf6f1; }
+		}
+	</style>
+	<rect class="ink-ring" x="1" y="1" width="7" height="7" />
+	<rect class="ink" x="3" y="3" width="3" height="3" />
+	<rect class="ink-ring" x="16" y="1" width="7" height="7" />
+	<rect class="ink" x="18" y="3" width="3" height="3" />
+	<rect class="ink-ring" x="1" y="16" width="7" height="7" />
+	<rect class="ink" x="3" y="18" width="3" height="3" />
+</svg>

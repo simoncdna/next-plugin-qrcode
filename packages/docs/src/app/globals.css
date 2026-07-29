@@ -102,11 +102,23 @@
 	}
 
 	/* Components dropped inside .docs-prose (the terminal demo) opt out of prose
-	   typography: .docs-prose's direct rules beat inherited color/size otherwise. */
+	   typography: .docs-prose's direct rules beat inherited color/size otherwise.
+	   Covers every tag .docs-prose styles directly (p, li, a, code) so future
+	   markup added inside the terminal doesn't regress into prose colors. */
 	.docs-prose .not-prose p,
-	.docs-prose .not-prose li {
+	.docs-prose .not-prose li,
+	.docs-prose .not-prose a,
+	.docs-prose .not-prose code {
 		color: inherit;
 		font-size: inherit;
+	}
+	.docs-prose .not-prose a {
+		text-decoration: none;
+	}
+	.docs-prose .not-prose code {
+		background: none;
+		border: 0;
+		padding: 0;
 	}
 	.docs-prose ul,
 	.docs-prose ol {
