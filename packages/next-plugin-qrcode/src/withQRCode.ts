@@ -1,7 +1,7 @@
 import { red } from './utils/colors';
 import { getLocalIP, buildURL } from './utils/helper';
 import { printQRCode } from './utils/print';
-import { validatePort, validatePath } from './utils/validation';
+import { validatePort, validatePath, validateHost } from './utils/validation';
 import { QRCodePluginOptions } from './type';
 
 const DEFAULT_PORT = 3000;
@@ -57,22 +57,29 @@ export function withQRCode<T extends object>(
 	nextConfig: T = {} as T,
 	options: QRCodePluginOptions = {}
 ): T {
+	if (options.enabled === false) {
+		return nextConfig;
+	}
+
 	const port = resolvePort(options.port);
-	const path = options.path ?? '';
+	const basePath = (nextConfig as { basePath?: string }).basePath ?? '';
+	const path = options.path ?? basePath;
+	const protocol = options.https ? 'https' : 'http';
 
 	validatePort(port);
 	validatePath(path);
+	validateHost(options.host);
 
 	if (isDevServerProcess() && !process.env[PRINTED_FLAG]) {
 		process.env[PRINTED_FLAG] = '1';
 
-		const ip = getLocalIP();
+		const ip = options.host ?? getLocalIP();
 		if (!ip) {
 			console.log(red('Error: No local IP found'));
 			return nextConfig;
 		}
 
-		printQRCode(buildURL(ip, port, path));
+		printQRCode(buildURL(ip, port, path, protocol));
 	}
 
 	return nextConfig;

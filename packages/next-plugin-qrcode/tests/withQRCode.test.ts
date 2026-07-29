@@ -145,5 +145,124 @@ describe('withQRCode', () => {
 			simulateDevServerProcess();
 			expect(() => withQRCode({}, { path: 123 as any })).toThrow('Invalid path: 123. Path must be a string.');
 		});
+
+		it('should throw error for empty string host', () => {
+			simulateDevServerProcess();
+			expect(() => withQRCode({}, { host: '' })).toThrow('Invalid host: . Host must be a non-empty string.');
+		});
+
+		it('should throw error for non-string host', () => {
+			simulateDevServerProcess();
+			expect(() => withQRCode({}, { host: 123 as any })).toThrow('Invalid host: 123. Host must be a non-empty string.');
+		});
+	});
+
+	describe('host option', () => {
+		it('should use the provided host instead of the local IP', () => {
+			simulateDevServerProcess();
+			withQRCode({}, { host: '10.0.0.9' });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://10.0.0.9:3000',
+				{ small: true }
+			);
+		});
+
+		it('should skip getLocalIP entirely when host is provided', async () => {
+			const { getLocalIP } = await import('../src/utils/helper');
+			simulateDevServerProcess();
+			withQRCode({}, { host: '10.0.0.9' });
+			expect(getLocalIP).not.toHaveBeenCalled();
+		});
+
+		it('should not error when host is provided, even though getLocalIP is skipped entirely', () => {
+			// getLocalIP is never invoked when host is set (see test above),
+			// so its return value is irrelevant here; this asserts the
+			// "no local IP found" error path isn't hit when host is provided.
+			simulateDevServerProcess();
+			withQRCode({}, { host: '10.0.0.9' });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://10.0.0.9:3000',
+				{ small: true }
+			);
+			expect(console.log).not.toHaveBeenCalledWith(expect.stringContaining('No local IP found'));
+		});
+	});
+
+	describe('https option', () => {
+		it('should use http by default', () => {
+			simulateDevServerProcess();
+			withQRCode({});
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
+
+		it('should use https when https option is true', () => {
+			simulateDevServerProcess();
+			withQRCode({}, { https: true });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'https://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
+
+		it('should use http when https option is explicitly false', () => {
+			simulateDevServerProcess();
+			withQRCode({}, { https: false });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
+	});
+
+	describe('enabled option', () => {
+		it('should print by default (enabled defaults to true)', () => {
+			simulateDevServerProcess();
+			withQRCode({});
+			expect(qr.generate).toHaveBeenCalled();
+		});
+
+		it('should skip printing and validation when enabled is false', () => {
+			simulateDevServerProcess();
+			expect(() => withQRCode({}, { enabled: false, port: -1 })).not.toThrow();
+			expect(qr.generate).not.toHaveBeenCalled();
+		});
+
+		it('should return the config unchanged when enabled is false', () => {
+			simulateDevServerProcess();
+			const nextConfig = { reactStrictMode: true };
+			expect(withQRCode(nextConfig, { enabled: false })).toBe(nextConfig);
+		});
+	});
+
+	describe('basePath default', () => {
+		it('should use nextConfig.basePath when options.path is not provided', () => {
+			simulateDevServerProcess();
+			withQRCode({ basePath: '/app' } as any);
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000/app',
+				{ small: true }
+			);
+		});
+
+		it('should prioritize options.path over nextConfig.basePath', () => {
+			simulateDevServerProcess();
+			withQRCode({ basePath: '/app' } as any, { path: '/dashboard' });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000/dashboard',
+				{ small: true }
+			);
+		});
+
+		it('should have no path when neither options.path nor nextConfig.basePath is set', () => {
+			simulateDevServerProcess();
+			withQRCode({});
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
 	});
 });
