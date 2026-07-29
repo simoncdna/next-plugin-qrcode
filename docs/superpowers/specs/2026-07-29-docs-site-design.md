@@ -49,6 +49,9 @@ options `port`/`path`, support webpack & Turbopack).
   toggle light/dark.
 - Les liens GitHub pointent vers `github.com/simoncdna/next-plugin-qrcode`
   (compte renommé).
+- Footer minimal commun à toutes les pages : mention MIT License, liens
+  github/npm — le lien `npm` disparaissant du `Nav` en mobile (`<sm`), le
+  footer reste le seul endroit qui le garde atteignable sur petit écran.
 
 ## Design system
 

@@ -15,7 +15,10 @@ export function Sidebar() {
 	const pathname = usePathname();
 
 	return (
-		<nav aria-label="Docs" className="flex gap-1 max-md:overflow-x-auto md:flex-col">
+		<nav
+			aria-label="Docs"
+			className="flex gap-1 max-md:-mx-6 max-md:overflow-x-auto max-md:scroll-px-6 max-md:px-6 md:flex-col"
+		>
 			{ENTRIES.map(({ href, label }) => {
 				const active = pathname === href;
 				return (
@@ -23,8 +26,10 @@ export function Sidebar() {
 						key={href}
 						href={href}
 						aria-current={active ? "page" : undefined}
-						className={`whitespace-nowrap rounded px-3 py-1.5 text-sm transition-colors ${
-							active ? "bg-surface text-foreground" : "text-muted hover:text-foreground"
+						className={`whitespace-nowrap rounded border px-3 py-1.5 text-sm transition-colors ${
+							active
+								? "border-rule bg-surface text-foreground"
+								: "border-transparent text-muted hover:text-foreground"
 						}`}
 					>
 						{label}

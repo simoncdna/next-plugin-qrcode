@@ -72,6 +72,12 @@
 		font-family: var(--font-mono), monospace;
 		font-size: 0.875rem;
 	}
+	.shiki span {
+		font-style: var(--shiki-light-font-style, normal);
+	}
+	[data-theme="dark"] .shiki span {
+		font-style: var(--shiki-dark-font-style, normal);
+	}
 
 	/* Docs MDX prose */
 	.docs-prose h1 {
@@ -90,6 +96,18 @@
 	.docs-prose li {
 		font-size: 0.9375rem;
 		color: var(--muted);
+	}
+	.docs-prose p {
+		margin-block: 1rem;
+	}
+	.docs-prose ul,
+	.docs-prose ol {
+		list-style: disc;
+		padding-left: 1.25rem;
+		margin-block: 1rem;
+	}
+	.docs-prose ol {
+		list-style: decimal;
 	}
 	.docs-prose li {
 		margin-block: 0.25rem;
