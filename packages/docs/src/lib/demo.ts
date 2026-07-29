@@ -20,10 +20,15 @@ export function validatePort(port: number): string | null {
 }
 
 /** Mirrors the plugin's buildURL (packages/next-plugin-qrcode/src/utils/helper.ts). */
-export function buildURL(ip: string, port: number, path: string): string {
+export function buildURL(
+	ip: string,
+	port: number,
+	path: string,
+	protocol: "http" | "https" = "http",
+): string {
 	const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
-	return `http://${ip}:${port}${path ? normalizedPath : ""}`;
+	return `${protocol}://${ip}:${port}${path ? normalizedPath : ""}`;
 }
 
 type BitMatrix = {
