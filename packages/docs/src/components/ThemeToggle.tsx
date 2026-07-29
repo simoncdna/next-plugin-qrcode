@@ -13,7 +13,11 @@ export function ThemeToggle() {
 	function toggle() {
 		const next = theme === "dark" ? "light" : "dark";
 		document.documentElement.dataset.theme = next;
-		localStorage.setItem("theme", next);
+		try {
+			localStorage.setItem("theme", next);
+		} catch {
+			// ignore (e.g. Safari Private Mode)
+		}
 		setTheme(next);
 	}
 
@@ -21,11 +25,13 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			onClick={toggle}
-			aria-label="Toggle theme"
+			aria-label={
+				theme === null ? "Toggle theme" : theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+			}
 			className="mono-label cursor-pointer border-0 bg-transparent p-0 hover:text-foreground transition-colors"
 		>
 			{/* Stable placeholder pre-hydration to avoid mismatch */}
-			{theme === null ? "····" : theme === "dark" ? "light" : "dark"}
+			{theme === null ? "·····" : theme === "dark" ? "light" : "dark"}
 		</button>
 	);
 }

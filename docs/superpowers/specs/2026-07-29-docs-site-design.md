@@ -58,7 +58,7 @@ options `port`/`path`, support webpack & Turbopack).
 | --- | --- | --- |
 | `--background` | `#ffffff` | `#0c0c0e` (void) |
 | `--foreground` | `#171717` | `#faf6f1` (crème) |
-| `--muted` | `#171717` à ~55 % | `#7c7d86` (silver-muted) |
+| `--muted` | `#171717` à ~62 % (`rgba(23,23,23,0.62)`, WCAG AA) | `#7c7d86` (silver-muted) |
 | `--rule` (hairlines) | `#dedede` | `#26272c` (steel) |
 | `--surface` (code, cartes) | `#fafafa` | `#101013` (ink-2) |
 

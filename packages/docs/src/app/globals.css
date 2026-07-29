@@ -4,9 +4,10 @@
 :root {
 	--background: #ffffff;
 	--foreground: #171717;
-	--muted: rgba(23, 23, 23, 0.55);
+	--muted: rgba(23, 23, 23, 0.62);
 	--rule: #dedede;
 	--surface: #fafafa;
+	color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -15,6 +16,7 @@
 	--muted: #7c7d86;
 	--rule: #26272c;
 	--surface: #101013;
+	color-scheme: dark;
 }
 
 @theme inline {
@@ -35,30 +37,32 @@ body {
 	line-height: 1.6;
 }
 
-/* Small uppercase mono label */
-.mono-label {
-	font-family: var(--font-mono), monospace;
-	text-transform: uppercase;
-	letter-spacing: 0.18em;
-	font-size: 0.6875rem;
-	color: var(--muted);
-}
+@layer components {
+	/* Small uppercase mono label */
+	.mono-label {
+		font-family: var(--font-mono), monospace;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		font-size: 0.6875rem;
+		color: var(--muted);
+	}
 
-/* Shiki dual theme — variables emitted with defaultColor: false */
-.shiki,
-.shiki span {
-	color: var(--shiki-light);
-}
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
-	color: var(--shiki-dark);
-}
-.shiki {
-	background: var(--surface) !important;
-	border: 1px solid var(--rule);
-	border-radius: 4px;
-	padding: 1rem 1.25rem;
-	overflow-x: auto;
-	font-family: var(--font-mono), monospace;
-	font-size: 0.875rem;
+	/* Shiki dual theme — variables emitted with defaultColor: false */
+	.shiki,
+	.shiki span {
+		color: var(--shiki-light);
+	}
+	[data-theme="dark"] .shiki,
+	[data-theme="dark"] .shiki span {
+		color: var(--shiki-dark);
+	}
+	.shiki {
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		padding: 1rem 1.25rem;
+		overflow-x: auto;
+		font-family: var(--font-mono), monospace;
+		font-size: 0.875rem;
+	}
 }
