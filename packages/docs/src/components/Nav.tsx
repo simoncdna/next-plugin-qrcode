@@ -16,7 +16,22 @@ export function Nav() {
 				{/* Brand and section links share the left edge, the way the Next.js docs
 				    do it; search and the theme toggle sit on the right. */}
 				<div className="flex items-center gap-10">
-					<Link href="/" className="shrink-0 whitespace-nowrap font-mono text-sm font-medium">
+					<Link
+						href="/"
+						className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-mono text-sm font-medium"
+					>
+						{/* The favicon mark (src/app/icon.svg), same geometry and same fixed
+						    colors: it is the brand plate, identical on every surface. */}
+						<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+							<rect width="24" height="24" rx="5" fill="#171717" />
+							<g fill="#ffffff">
+								<rect x="5" y="5" width="5" height="5" />
+								<rect x="14" y="5" width="5" height="5" />
+								<rect x="5" y="14" width="5" height="5" />
+								<rect x="14" y="14" width="2" height="2" />
+								<rect x="17" y="17" width="2" height="2" />
+							</g>
+						</svg>
 						next-plugin-qrcode
 					</Link>
 					{/*

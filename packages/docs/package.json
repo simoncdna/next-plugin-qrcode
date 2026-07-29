@@ -11,7 +11,6 @@
 	},
 	"dependencies": {
 		"@mdx-js/loader": "^3.1.0",
-		"@mdx-js/react": "^3.1.0",
 		"@next/mdx": "16.0.5",
 		"@shikijs/rehype": "^3.0.0",
 		"cmdk": "^1.1.1",

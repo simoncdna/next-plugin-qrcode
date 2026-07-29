@@ -110,10 +110,8 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 					<SearchIcon />
 					<span className="hidden text-sm sm:inline">Search documentation...</span>
 				</span>
-				{/* Negative tracking because the mono face gives ⌘ a full character
-				    cell, which reads as a gap between the modifier and the key. */}
-				{/* The mono face gives every glyph a full cell, so the negative tracking
-				    cancels those side bearings and the gap is then the real spacing. */}
+				{/* The mono face gives every glyph a full cell; the negative tracking
+				    cancels those side bearings so the gap is the real spacing. */}
 				<span className="hidden h-5 items-center justify-center gap-px rounded border border-rule bg-background px-1 font-mono text-[10px] leading-none tracking-[-0.06em] sm:inline-flex">
 					{isMac === null ? null : isMac ? (
 						<>
@@ -145,7 +143,7 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 					{groups.map(([page, items]) => (
 						<Command.Group
 							key={page}
-							heading={<span className="mono-label block px-2 pb-2 pt-3 first:pt-1">{page}</span>}
+							heading={<span className="mono-label block px-2 pb-2 pt-3">{page}</span>}
 						>
 							{items.map((entry) => (
 								<Command.Item
