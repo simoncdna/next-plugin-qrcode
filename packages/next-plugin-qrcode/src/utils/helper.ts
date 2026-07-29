@@ -14,9 +14,14 @@ export function getLocalIP(): string | null {
 }
 
 // Mirrored in packages/docs/src/lib/demo.ts — keep in sync.
-export function buildURL(ip: string, port: number, path: string): string {
+export function buildURL(
+	ip: string,
+	port: number,
+	path: string,
+	protocol: 'http' | 'https' = 'http'
+): string {
 	const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-	const url = `http://${ip}:${port}${path ? normalizedPath : ''}`;
+	const url = `${protocol}://${ip}:${port}${path ? normalizedPath : ''}`;
 
 	return url;
 }
