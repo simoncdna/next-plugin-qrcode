@@ -112,13 +112,13 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 				</span>
 				{/* Negative tracking because the mono face gives ⌘ a full character
 				    cell, which reads as a gap between the modifier and the key. */}
-				<span className="hidden h-5 min-w-8 items-center justify-center rounded border border-rule bg-background px-1.5 font-mono text-[10px] tracking-[-0.08em] sm:inline-flex">
+				{/* The mono face gives every glyph a full cell, so the negative tracking
+				    cancels those side bearings and the gap is then the real spacing. */}
+				<span className="hidden h-5 items-center justify-center gap-[0.5px] rounded border border-rule bg-background px-1 font-mono text-[10px] leading-none tracking-[-0.06em] sm:inline-flex">
 					{isMac === null ? null : isMac ? (
 						<>
-							{/* The glyph is drawn small at the K's size, so it gets its own
-							    step up rather than dragging the letter with it. */}
 							<span className="text-[13px] leading-none">⌘</span>
-							<span>K</span>
+							<span className="leading-none">K</span>
 						</>
 					) : (
 						"Ctrl K"
