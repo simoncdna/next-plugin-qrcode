@@ -1,7 +1,7 @@
 {
 	"name": "next-plugin-qrcode",
-	"description": "Show QR code on Next.js dev server start",
-	"version": "0.1.1",
+	"description": "Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack",
+	"version": "0.2.0",
 	"license": "MIT",
 	"author": "simoncdn",
 	"main": "dist/index.js",
@@ -45,6 +45,7 @@
 		"qrcode",
 		"plugin",
 		"webpack",
+		"turbopack",
 		"mobile",
 		"dev"
 	]

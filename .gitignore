@@ -26,3 +26,4 @@ pnpm-lock.yaml
 # macos
 .DS_Store
 ._.DS_Store
+.superpowers/

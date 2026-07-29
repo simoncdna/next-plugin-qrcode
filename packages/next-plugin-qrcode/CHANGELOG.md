@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 (2026-07-28)
+
+### Features
+
+- Add `withQRCode` config wrapper — works with both webpack and Turbopack, no bundler integration required
+- Auto-detect the actual dev server port (including automatic fallback when the requested port is in use)
+- Print QR code only once, even though Next.js evaluates the config in several processes
+
+### Deprecations
+
+- `QRCodePlugin` (webpack-only) is deprecated in favor of `withQRCode`; it keeps working for existing setups
+
 ## 0.1.1 (2025-11-28)
 
 ### Documentation

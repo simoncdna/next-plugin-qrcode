@@ -2,7 +2,7 @@
 
 Show QR code on Next.js dev server start.
 
-This plugin works with **webpack only**.
+Works with both **webpack** and **Turbopack** — the QR code is printed when your Next.js config is evaluated, so no bundler integration is needed.
 
 > Inspired by [vite-plugin-qrcode](https://github.com/svitejs/vite-plugin-qrcode) for Vite.
 
@@ -14,23 +14,17 @@ npm install --save-dev next-plugin-qrcode
 
 ## Usage
 
-Add the plugin to your `next.config.ts`:
+Wrap your config in `next.config.ts` with `withQRCode`:
 
 ```typescript
 import type { NextConfig } from "next";
-import { QRCodePlugin } from "next-plugin-qrcode";
+import { withQRCode } from "next-plugin-qrcode";
 
 const nextConfig: NextConfig = {
-  webpack: (config, { dev, isServer }) => {
-    // only applies in dev mode
-    if (dev && !isServer) {
-      config.plugins.push(new QRCodePlugin());
-    }
-    return config;
-  },
+  // your Next.js config
 };
 
-export default nextConfig;
+export default withQRCode(nextConfig);
 ```
 
 Start your dev server:
@@ -43,31 +37,29 @@ npm run dev
 
 ## Configuration
 
-You can pass options to customize the behavior:
+You can pass options as a second argument:
 
 ```typescript
-new QRCodePlugin({
-  port: 3000,  // custom port (default: process.env.PORT or 3000)
+export default withQRCode(nextConfig, {
+  port: 3000,  // custom port (default: the actual dev server port, auto-detected)
   path: ''     // custom path (default: '')
-})
+});
 ```
 
 ### Example with custom path
 
 ```typescript
-config.plugins.push(
-  new QRCodePlugin({
-    port: 3001,
-    path: '/admin'
-  })
-);
+export default withQRCode(nextConfig, {
+  port: 3001,
+  path: '/admin'
+});
 ```
 
 ## Packages
 
 | Package | Version | Changelog |
 | --- | --- | --- |
-| next-plugin-qrcode | 0.1.0 | [Changelog](./packages/next-plugin-qrcode/CHANGELOG.md) |
+| next-plugin-qrcode | 0.2.0 | [Changelog](./packages/next-plugin-qrcode/CHANGELOG.md) |
 
 ## Development
 

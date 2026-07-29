@@ -1,7 +1,7 @@
-import qr from 'qrcode-terminal';
 import type { Compiler } from 'webpack';
-import { cyan, red } from './utils/colors';
+import { red } from './utils/colors';
 import { getLocalIP, buildURL } from './utils/helper';
+import { printQRCode } from './utils/print';
 import { validatePort, validatePath } from './utils/validation';
 import { QRCodePluginOptions } from './type';
 
@@ -10,6 +10,9 @@ const DEFAULT_PORT = 3000;
 /**
  * Webpack plugin that displays a QR code in the terminal
  * when the Next.js dev server starts.
+ *
+ * @deprecated Use {@link withQRCode} instead — it works with both
+ * webpack and Turbopack, and does not require any webpack config.
  *
  * @example
  * ```ts
@@ -41,14 +44,6 @@ export class QRCodePlugin {
 		validatePath(this.path);
 	}
 
-
-	private printQRCode(url: string): void {
-		console.log('Visit page on mobile:');
-		console.log(cyan(url));
-		qr.generate(url, { small: true });
-		console.log('');
-	}
-
 	/**
 	 * Webpack plugin apply method
 	 * @param compiler - Webpack compiler instance
@@ -61,7 +56,7 @@ export class QRCodePlugin {
 				return;
 			}
 			const url = buildURL(ip, this.port, this.path);
-			this.printQRCode(url);
+			printQRCode(url);
 		});
 	}
 }
