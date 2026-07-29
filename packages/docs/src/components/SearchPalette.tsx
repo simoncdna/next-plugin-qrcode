@@ -110,7 +110,9 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 					<SearchIcon />
 					<span className="hidden text-sm sm:inline">Search documentation...</span>
 				</span>
-				<span className="hidden h-5 min-w-9 items-center justify-center rounded border border-rule bg-background px-1.5 font-mono text-[10px] sm:inline-flex">
+				{/* Negative tracking because the mono face gives ⌘ a full character
+				    cell, which reads as a gap between the modifier and the key. */}
+				<span className="hidden h-5 min-w-8 items-center justify-center rounded border border-rule bg-background px-1.5 font-mono text-[10px] tracking-[-0.08em] sm:inline-flex">
 					{isMac === null ? null : isMac ? "⌘K" : "Ctrl K"}
 				</span>
 			</button>
