@@ -98,15 +98,19 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 
 	return (
 		<>
+			{/* Reads as a search field rather than a button. Below `sm` it collapses
+			    to the icon alone so the nav still fits a 320px screen. */}
 			<button
 				type="button"
 				onClick={() => setOpen(true)}
 				aria-label="Search documentation"
-				className="mono-label flex items-center gap-2 p-2 -m-2 hover:text-foreground transition-colors"
+				className="flex items-center gap-2 rounded border border-rule bg-surface p-2 text-muted transition-colors hover:border-muted hover:text-foreground sm:w-72 sm:justify-between sm:py-1.5 sm:pl-3 sm:pr-1.5"
 			>
-				<SearchIcon />
-				<span className="hidden sm:inline">Search</span>
-				<span className="hidden h-5 w-12 items-center justify-center rounded border border-rule font-mono text-[10px] normal-case tracking-normal sm:inline-flex">
+				<span className="flex items-center gap-2">
+					<SearchIcon />
+					<span className="hidden text-sm sm:inline">Search documentation...</span>
+				</span>
+				<span className="hidden h-5 min-w-9 items-center justify-center rounded border border-rule bg-background px-1.5 font-mono text-[10px] sm:inline-flex">
 					{isMac === null ? null : isMac ? "⌘K" : "Ctrl K"}
 				</span>
 			</button>
@@ -122,7 +126,7 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 			>
 				<Command.Input
 					autoFocus
-					placeholder="Search docs..."
+					placeholder="Search documentation..."
 					className="w-full border-0 border-b border-rule bg-transparent px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted"
 				/>
 				<Command.List className="max-h-80 overflow-y-auto p-2">

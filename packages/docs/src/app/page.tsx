@@ -29,20 +29,20 @@ export default function Home() {
 
 			<section className="grid gap-10 py-16 md:grid-cols-3">
 				<div>
-					<h2 className="mono-label mb-3 text-foreground">zero config</h2>
+					<h2 className="mono-label mb-3 font-medium text-foreground">zero config</h2>
 					<p className="text-sm text-muted">
 						Wrap your config with <code className="font-mono">withQRCode</code> and start the dev
 						server. Nothing else to set up.
 					</p>
 				</div>
 				<div>
-					<h2 className="mono-label mb-3 text-foreground">webpack &amp; turbopack</h2>
+					<h2 className="mono-label mb-3 font-medium text-foreground">webpack &amp; turbopack</h2>
 					<p className="text-sm text-muted">
 						Runs at config evaluation time — no bundler integration, so it works with both.
 					</p>
 				</div>
 				<div>
-					<h2 className="mono-label mb-3 text-foreground">your local network</h2>
+					<h2 className="mono-label mb-3 font-medium text-foreground">your local network</h2>
 					<p className="text-sm text-muted">
 						The QR code encodes your machine&apos;s LAN address, so your phone opens the same dev
 						server.
