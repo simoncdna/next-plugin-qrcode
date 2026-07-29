@@ -4,7 +4,7 @@
 
 ### Documentation
 
-- Add webpack/Turbopack compatibility note in README
+- Add webpack/Turbopack compatibility
 
 ## 0.1.0 (2025-11-28)
 
