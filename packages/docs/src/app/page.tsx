@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
 	return (
-		<main className="w-full px-6">
+		<main className="mx-auto w-full max-w-5xl px-6">
 			<section className="py-24 md:py-36">
 				<p className="mono-label mb-6">next dev, on your phone</p>
 				<h1 className="max-w-2xl text-5xl font-semibold tracking-tight md:text-6xl">
@@ -27,7 +27,7 @@ export default function Home() {
 
 			<hr className="border-0 border-t border-rule" />
 
-			<section className="grid max-w-5xl gap-10 py-16 md:grid-cols-3">
+			<section className="grid gap-10 py-16 md:grid-cols-3">
 				<div>
 					<h2 className="mono-label mb-3 text-foreground">zero config</h2>
 					<p className="text-sm text-muted">
