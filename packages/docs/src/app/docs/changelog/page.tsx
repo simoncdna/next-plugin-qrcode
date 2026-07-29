@@ -1,7 +1,8 @@
 import fs from "node:fs";
-import path from "node:path";
 import ReactMarkdown from "react-markdown";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { CHANGELOG_PATH } from "@/lib/changelog";
 
 export const metadata = { title: "Changelog" };
 
@@ -12,10 +13,11 @@ export default function ChangelogPage() {
 	// The relative path assumes cwd is the docs package directory, which
 	// holds for `pnpm --filter docs build` and for Vercel with Root
 	// Directory = packages/docs.
-	const changelog = fs.readFileSync(
-		path.join(process.cwd(), "..", "next-plugin-qrcode", "CHANGELOG.md"),
-		"utf8"
-	);
+	const changelog = fs.readFileSync(CHANGELOG_PATH, "utf8");
 
-	return <ReactMarkdown remarkPlugins={[remarkGfm]}>{changelog}</ReactMarkdown>;
+	return (
+		<ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
+			{changelog}
+		</ReactMarkdown>
+	);
 }
