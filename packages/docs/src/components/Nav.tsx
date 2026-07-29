@@ -8,17 +8,20 @@ export function Nav() {
 	return (
 		<header className="border-b border-rule">
 			<nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-				<Link href="/" className="font-mono text-sm font-medium">
+				<Link href="/" className="shrink-0 whitespace-nowrap font-mono text-sm font-medium">
 					next-plugin-qrcode
 				</Link>
-				<div className="flex items-center gap-6">
-					<Link href="/docs/installation" className="mono-label hover:text-foreground transition-colors">
+				<div className="flex items-center gap-4 sm:gap-6">
+					<Link
+						href="/docs/installation"
+						className="mono-label hidden p-2 -m-2 hover:text-foreground transition-colors sm:inline"
+					>
 						docs
 					</Link>
-					<a href={GITHUB_URL} className="mono-label hover:text-foreground transition-colors">
+					<a href={GITHUB_URL} className="mono-label p-2 -m-2 hover:text-foreground transition-colors">
 						github
 					</a>
-					<a href={NPM_URL} className="mono-label hover:text-foreground transition-colors">
+					<a href={NPM_URL} className="mono-label p-2 -m-2 hover:text-foreground transition-colors">
 						npm
 					</a>
 					<ThemeToggle />

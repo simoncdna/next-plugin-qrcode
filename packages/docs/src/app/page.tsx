@@ -18,9 +18,9 @@ export default function Home() {
 					</code>
 					<Link
 						href="/docs/installation"
-						className="mono-label border-b border-foreground pb-0.5 !text-foreground"
+						className="mono-label border-b border-foreground pb-0.5 text-foreground"
 					>
-						Read the docs →
+						Read the docs <span aria-hidden="true">→</span>
 					</Link>
 				</div>
 			</section>
