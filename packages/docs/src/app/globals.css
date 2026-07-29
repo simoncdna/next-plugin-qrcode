@@ -52,6 +52,45 @@
 }
 
 @layer components {
+	/* Call-to-action link: the rule sits grey at rest and a second one wipes
+	   across it in ink on hover, so the underline reads as filling in rather
+	   than switching colour. The arrow rides the same easing. */
+	.link-wipe {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-bottom: 0.25rem;
+	}
+	.link-wipe::before,
+	.link-wipe::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+		height: 1px;
+	}
+	.link-wipe::before {
+		background: var(--rule);
+	}
+	.link-wipe::after {
+		background: var(--foreground);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.link-wipe:hover::after,
+	.link-wipe:focus-visible::after {
+		transform: scaleX(1);
+	}
+	.link-wipe-arrow {
+		transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.link-wipe:hover .link-wipe-arrow,
+	.link-wipe:focus-visible .link-wipe-arrow {
+		transform: translateX(0.25rem);
+	}
+
 	/* Small uppercase mono label */
 	.mono-label {
 		font-family: var(--font-mono), monospace;
