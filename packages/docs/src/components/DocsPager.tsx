@@ -34,7 +34,7 @@ export function DocsPager() {
 			    chevron hangs outside the text column on both sides. */}
 			{previous ? (
 				<Link href={previous.href} className="flex flex-col items-end gap-1">
-					<span className="text-xs text-muted">Previous</span>
+					<span className="text-sm text-muted">Previous</span>
 					<span className="flex items-center gap-2 font-semibold">
 						<svg {...CHEVRON}>
 							<path d="m15 18-6-6 6-6" />
@@ -49,7 +49,7 @@ export function DocsPager() {
 
 			{next ? (
 				<Link href={next.href} className="flex flex-col items-start gap-1">
-					<span className="text-xs text-muted">Next</span>
+					<span className="text-sm text-muted">Next</span>
 					<span className="flex items-center gap-2 font-semibold">
 						{next.label}
 						<svg {...CHEVRON}>
