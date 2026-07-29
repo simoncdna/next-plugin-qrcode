@@ -5,6 +5,7 @@
 	"scripts": {
 		"build": "pnpm --filter next-plugin-qrcode build",
 		"dev": "pnpm --filter next-plugin-qrcode dev",
-		"playground": "pnpm --filter playground dev"
+		"playground": "pnpm --filter playground dev",
+		"docs": "pnpm --filter docs dev"
 	}
 }
