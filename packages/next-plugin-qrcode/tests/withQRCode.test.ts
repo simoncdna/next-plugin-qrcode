@@ -235,6 +235,26 @@ describe('withQRCode', () => {
 			const nextConfig = { reactStrictMode: true };
 			expect(withQRCode(nextConfig, { enabled: false })).toBe(nextConfig);
 		});
+
+		it('should skip printing when enabled is a falsy non-boolean value (0)', () => {
+			// Plain JS consumers aren't bound by the boolean type; 0 should
+			// behave the same as false rather than being treated as "set".
+			simulateDevServerProcess();
+			expect(() => withQRCode({}, { enabled: 0 as any })).not.toThrow();
+			expect(qr.generate).not.toHaveBeenCalled();
+		});
+
+		it('should skip printing when enabled is a falsy non-boolean value (empty string)', () => {
+			simulateDevServerProcess();
+			expect(() => withQRCode({}, { enabled: '' as any })).not.toThrow();
+			expect(qr.generate).not.toHaveBeenCalled();
+		});
+
+		it('should print when enabled is a truthy non-boolean value (1)', () => {
+			simulateDevServerProcess();
+			withQRCode({}, { enabled: 1 as any });
+			expect(qr.generate).toHaveBeenCalled();
+		});
 	});
 
 	describe('basePath default', () => {
@@ -261,6 +281,27 @@ describe('withQRCode', () => {
 			withQRCode({});
 			expect(qr.generate).toHaveBeenCalledWith(
 				'http://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
+
+		it('should have no path when options.path is explicitly the empty string, even with a basePath set', () => {
+			// options.path uses ?? against nextConfig.basePath: an explicit ''
+			// is a defined value, so it must win over basePath rather than
+			// falling through to it (?? only falls through on null/undefined).
+			simulateDevServerProcess();
+			withQRCode({ basePath: '/app' } as any, { path: '' });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'http://192.168.1.10:3000',
+				{ small: true }
+			);
+		});
+
+		it('should combine basePath, host and https together', () => {
+			simulateDevServerProcess();
+			withQRCode({ basePath: '/app' } as any, { host: '10.0.0.9', https: true });
+			expect(qr.generate).toHaveBeenCalledWith(
+				'https://10.0.0.9:3000/app',
 				{ small: true }
 			);
 		});

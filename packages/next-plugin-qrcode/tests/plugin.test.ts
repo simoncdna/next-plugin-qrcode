@@ -74,6 +74,19 @@ describe('QRCodePlugin', () => {
 		it('should throw error for non-string path', () => {
 			expect(() => new QRCodePlugin({ path: 123 as any })).toThrow('Invalid path: 123. Path must be a string.');
 		});
+
+		it('should not type-check withQRCode-only options (locked at compile time)', () => {
+			// QRCodePluginOptions (accepted here) deliberately does not include
+			// host/https/enabled — those live on WithQRCodeOptions, which only
+			// withQRCode accepts. This is a compile-time-only assertion: `tsc`
+			// must report "may only specify known properties" for each of
+			// these, or the @ts-expect-error directives below would themselves
+			// fail to compile ("Unused '@ts-expect-error' directive").
+			expect(() => {
+				// @ts-expect-error - host/https/enabled belong to WithQRCodeOptions, not QRCodePluginOptions
+				new QRCodePlugin({ host: '10.0.0.9', https: true, enabled: false });
+			}).not.toThrow();
+		});
 	});
 
 	describe('apply', () => {

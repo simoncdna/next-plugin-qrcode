@@ -2,7 +2,7 @@ import { red } from './utils/colors';
 import { getLocalIP, buildURL } from './utils/helper';
 import { printQRCode } from './utils/print';
 import { validatePort, validatePath, validateHost } from './utils/validation';
-import { QRCodePluginOptions } from './type';
+import { WithQRCodeOptions } from './type';
 
 const DEFAULT_PORT = 3000;
 const PRINTED_FLAG = 'NEXT_PLUGIN_QRCODE_PRINTED';
@@ -55,15 +55,14 @@ function resolvePort(optionPort?: number): number {
  */
 export function withQRCode<T extends object>(
 	nextConfig: T = {} as T,
-	options: QRCodePluginOptions = {}
+	options: WithQRCodeOptions = {}
 ): T {
-	if (options.enabled === false) {
+	if (!(options.enabled ?? true)) {
 		return nextConfig;
 	}
 
 	const port = resolvePort(options.port);
-	const basePath = (nextConfig as { basePath?: string }).basePath ?? '';
-	const path = options.path ?? basePath;
+	const path = options.path ?? (nextConfig as { basePath?: string }).basePath ?? '';
 	const protocol = options.https ? 'https' : 'http';
 
 	validatePort(port);
