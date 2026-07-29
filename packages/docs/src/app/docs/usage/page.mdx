@@ -1,0 +1,27 @@
+# Usage
+
+Wrap your config in `next.config.ts` with `withQRCode`:
+
+```ts
+import type { NextConfig } from "next";
+import { withQRCode } from "next-plugin-qrcode";
+
+const nextConfig: NextConfig = {
+  // your Next.js config
+};
+
+export default withQRCode(nextConfig);
+```
+
+Start your dev server:
+
+```bash
+npm run dev
+```
+
+Your terminal shows a QR code encoding your dev server's address on the local
+network. Scan it with your phone to open the app — both devices must be on the
+same network.
+
+Try it live in the [demo](/docs/demo), or tune the URL with
+[options](/docs/options).

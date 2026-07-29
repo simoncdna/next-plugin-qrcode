@@ -72,4 +72,59 @@
 		font-family: var(--font-mono), monospace;
 		font-size: 0.875rem;
 	}
+
+	/* Docs MDX prose */
+	.docs-prose h1 {
+		font-size: 2rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		margin: 0 0 1.5rem;
+	}
+	.docs-prose h2 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		margin: 2.5rem 0 0.75rem;
+	}
+	.docs-prose p,
+	.docs-prose li {
+		font-size: 0.9375rem;
+		color: var(--muted);
+	}
+	.docs-prose li {
+		margin-block: 0.25rem;
+	}
+	.docs-prose a {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.docs-prose code:not(pre code) {
+		font-family: var(--font-mono), monospace;
+		font-size: 0.85em;
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 3px;
+		padding: 0.1em 0.35em;
+	}
+	.docs-prose pre {
+		margin-block: 1.25rem;
+	}
+	.docs-prose table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+		margin-block: 1.25rem;
+	}
+	.docs-prose th {
+		text-align: left;
+		font-weight: 500;
+		border-bottom: 1px solid var(--rule);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+	}
+	.docs-prose td {
+		border-bottom: 1px solid var(--rule);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+		color: var(--muted);
+	}
 }
