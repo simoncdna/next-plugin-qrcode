@@ -28,7 +28,7 @@ export function ThemeToggle() {
 			aria-label={
 				theme === null ? "Toggle theme" : theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
 			}
-			className="mono-label cursor-pointer border-0 bg-transparent p-0 hover:text-foreground transition-colors"
+			className="mono-label cursor-pointer border-0 bg-transparent p-2 -m-2 hover:text-foreground transition-colors"
 		>
 			{/* Stable placeholder pre-hydration to avoid mismatch */}
 			{theme === null ? "·····" : theme === "dark" ? "light" : "dark"}
