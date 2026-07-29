@@ -16,9 +16,9 @@ export default function Home() {
 					<code className="rounded border border-rule bg-surface px-4 py-2 font-mono text-sm">
 						npm i -D next-plugin-qrcode
 					</code>
-					<Link href="/docs/installation" className="mono-label link-wipe text-foreground">
+					<Link href="/docs/installation" className="mono-label cta-link text-foreground">
 						Read the docs
-						<span aria-hidden="true" className="link-wipe-arrow">
+						<span aria-hidden="true" className="cta-arrow">
 							→
 						</span>
 					</Link>

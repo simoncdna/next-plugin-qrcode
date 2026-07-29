@@ -52,81 +52,26 @@
 }
 
 @layer components {
-	/* Call-to-action link. The rule is solid ink at rest; on hover it retracts
-	   to the right and redraws from the left, so it reads as refilling rather
-	   than appearing. Two pseudo-elements because a single one cannot run out
-	   and back in from one transition. The arrow rides the same easing. */
-	.link-wipe {
-		position: relative;
+	/* Call-to-action link: a static rule underneath, and the arrow steps to the
+	   right on hover. The movement is the arrow's alone. */
+	.cta-link {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 		padding-bottom: 0.25rem;
+		border-bottom: 1px solid var(--foreground);
 	}
-	.link-wipe::before,
-	.link-wipe::after {
-		content: "";
-		position: absolute;
-		inset-inline: 0;
-		bottom: 0;
-		height: 1px;
-		background: var(--foreground);
+	.cta-arrow {
+		transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
-	/* Timings live in custom properties so the dev menu can drive them live
-	   (see DevMenu.tsx); the fallbacks here are what actually ships. */
-	/* The underline you see at rest — it leaves to the right. */
-	.link-wipe::before {
-		transform: scaleX(1);
-		transform-origin: right;
-		transition: transform var(--wipe-dur, 380ms) cubic-bezier(0.7, 0, 0.84, 0);
-	}
-	.link-wipe:hover::before,
-	.link-wipe:focus-visible::before {
-		transform: scaleX(0);
-	}
-	/* The replacement — it draws in from the left once the first has cleared. */
-	.link-wipe::after {
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform var(--wipe-dur, 380ms) cubic-bezier(0.16, 1, 0.3, 1);
-	}
-	.link-wipe:hover::after,
-	.link-wipe:focus-visible::after {
-		transform: scaleX(1);
-		transition-delay: var(--wipe-delay, 320ms);
-	}
-	.link-wipe-arrow {
-		transition: transform var(--arrow-dur, 520ms) cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	/* --- Variants, switchable from the dev menu -------------------------- */
-	/* The rule never leaves; a second one sweeps the accent across it. */
-	[data-wipe="sweep"] .link-wipe:hover::before,
-	[data-wipe="sweep"] .link-wipe:focus-visible::before {
-		transform: scaleX(1);
-	}
-	[data-wipe="sweep"] .link-wipe::after {
-		background: var(--accent);
-	}
-	[data-wipe="sweep"] .link-wipe:hover::after,
-	[data-wipe="sweep"] .link-wipe:focus-visible::after {
-		transition-delay: 0ms;
-	}
-	/* The rule never leaves; a heavier one draws over it. */
-	[data-wipe="thicken"] .link-wipe:hover::before,
-	[data-wipe="thicken"] .link-wipe:focus-visible::before {
-		transform: scaleX(1);
-	}
-	[data-wipe="thicken"] .link-wipe::after {
-		height: 2px;
-	}
-	[data-wipe="thicken"] .link-wipe:hover::after,
-	[data-wipe="thicken"] .link-wipe:focus-visible::after {
-		transition-delay: 0ms;
-	}
-	.link-wipe:hover .link-wipe-arrow,
-	.link-wipe:focus-visible .link-wipe-arrow {
+	.cta-link:hover .cta-arrow,
+	.cta-link:focus-visible .cta-arrow {
 		transform: translateX(0.25rem);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cta-arrow {
+			transition-duration: 1ms;
+		}
 	}
 
 	/* Small uppercase mono label */

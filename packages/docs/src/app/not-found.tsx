@@ -8,9 +8,9 @@ export default function NotFound() {
 		<main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-start justify-center gap-6 px-6 py-24">
 			<p className="mono-label">404</p>
 			<h1 className="text-4xl font-semibold tracking-tight">Page not found</h1>
-			<Link href="/" className="mono-label link-wipe text-foreground">
+			<Link href="/" className="mono-label cta-link text-foreground">
 				Back home
-				<span aria-hidden="true" className="link-wipe-arrow">
+				<span aria-hidden="true" className="cta-arrow">
 					→
 				</span>
 			</Link>
