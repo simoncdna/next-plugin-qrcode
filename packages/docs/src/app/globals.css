@@ -92,6 +92,11 @@
 		letter-spacing: -0.01em;
 		margin: 2.5rem 0 0.75rem;
 	}
+	.docs-prose h3 {
+		font-size: 1rem;
+		font-weight: 600;
+		margin: 1.75rem 0 0.5rem;
+	}
 	.docs-prose p,
 	.docs-prose li {
 		font-size: 0.9375rem;
