@@ -14,3 +14,13 @@ export function validatePath(path: string): void {
 		throw new Error(`Invalid path: ${path}. Path must be a string.`);
 	}
 }
+
+export function validateHost(host: string | undefined): void {
+	if (host === undefined) {
+		return;
+	}
+
+	if (typeof host !== 'string' || host.length === 0) {
+		throw new Error(`Invalid host: ${host}. Host must be a non-empty string.`);
+	}
+}
