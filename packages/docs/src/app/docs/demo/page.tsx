@@ -7,7 +7,7 @@ export default function DemoPage() {
 		<>
 			<h1>Demo</h1>
 			<p>
-				What your terminal shows when the dev server starts. Change the options — the QR code
+				What your terminal shows when the dev server starts. Change the options. The QR code
 				regenerates the way the plugin would render it.
 			</p>
 			<p>

@@ -38,7 +38,7 @@ export default function Home() {
 				<div>
 					<h2 className="mono-label mb-3 font-medium text-foreground">webpack &amp; turbopack</h2>
 					<p className="text-sm text-muted">
-						Runs at config evaluation time — no bundler integration, so it works with both.
+						Runs at config evaluation time. No bundler integration, so it works with both.
 					</p>
 				</div>
 				<div>

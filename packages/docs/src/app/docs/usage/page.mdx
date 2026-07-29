@@ -22,7 +22,7 @@ npm run dev
 ```
 
 Your terminal shows a QR code encoding your dev server's address on the local
-network. Scan it with your phone to open the app — both devices must be on the
+network. Scan it with your phone to open the app. Both devices must be on the
 same network.
 
 Try it live in the [demo](/docs/demo), or tune the URL with
@@ -44,8 +44,8 @@ const withMDX = createMDX({
 });
 ```
 
-A webpack plugin is the opposite of that — a JavaScript class with an `apply()`
-method, handed to the bundler as a live object. There is no way to pass one to
+A webpack plugin is the opposite of that. It is a JavaScript class with an
+`apply()` method, handed to the bundler as a live object. There is no way to pass one to
 Turbopack, so a QR code printed from inside the bundler would work under
 `next dev --webpack` and silently do nothing under Turbopack.
 
@@ -54,3 +54,7 @@ Turbopack, so a QR code printed from inside the bundler would work under
 plugin prints the QR code there and returns your config untouched. Nothing is
 registered with webpack, nothing has to be serialized for Turbopack, and the
 same code path runs for both.
+
+For the full story on the Rust boundary, see
+[Using plugins with Turbopack](https://nextjs.org/docs/app/guides/mdx#using-plugins-with-turbopack)
+in the Next.js documentation.

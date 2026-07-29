@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 		template: "%s — next-plugin-qrcode",
 	},
 	description:
-		"Show a QR code in the terminal when the Next.js dev server starts — works with webpack and Turbopack.",
+		"Show a QR code in the terminal when the Next.js dev server starts. Works with webpack and Turbopack.",
 	// No title/description here on purpose: Next backfills openGraph.title and
 	// openGraph.description from each page's resolved metadata when they're
 	// absent, so every docs page gets its own OG title instead of sharing this one.

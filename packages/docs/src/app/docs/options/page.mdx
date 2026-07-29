@@ -16,7 +16,7 @@ export default withQRCode(nextConfig, {
 | `port` | `number` | `--port`/`-p` flag, `process.env.PORT`, or `3000` | Port encoded in the QR code URL  |
 | `path` | `string` | `""`                                              | Path appended to the QR code URL |
 
-The port must be an integer between `1` and `65535` — anything else throws at
+The port must be an integer between `1` and `65535`. Anything else throws at
 config evaluation time, before the dev server starts.
 
 ## Example with a custom path

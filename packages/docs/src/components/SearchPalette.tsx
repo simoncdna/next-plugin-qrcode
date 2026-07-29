@@ -150,7 +150,9 @@ export function SearchPalette({ entries }: { entries: SearchEntry[] }) {
 							{items.map((entry) => (
 								<Command.Item
 									key={entry.href}
-									value={`${entry.page} ${entry.title}`}
+									// href included so the value is unique: cmdk keys selection by
+									// value string, and duplicates break arrow-key navigation.
+									value={`${entry.page} ${entry.title} ${entry.href}`}
 									onSelect={() => select(entry.href)}
 									className="cursor-pointer rounded px-2 py-2 text-sm text-foreground data-[selected=true]:bg-surface data-[selected=true]:text-foreground"
 								>

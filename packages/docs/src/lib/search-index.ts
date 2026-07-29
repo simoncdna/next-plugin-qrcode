@@ -111,21 +111,28 @@ function getChangelogEntries(): SearchEntry[] {
 	const entries: SearchEntry[] = [{ title: "Changelog", href, page: "Changelog", kind: "page" }];
 	let versionCount = 0;
 	let withinIndexedVersion = false;
+	// e.g. "0.2.0", from a version heading like "0.2.0 (2026-07-28)".
+	let currentVersion = "";
 
 	for (const heading of headings) {
 		const id = slugger.slug(heading.text);
 
 		if (heading.level === 1) {
-			continue; // the "Changelog" h1 — already covered by the page entry above
+			continue; // the "Changelog" h1, already covered by the page entry above
 		}
 
 		if (heading.level === 2) {
 			versionCount += 1;
 			withinIndexedVersion = versionCount <= MAX_INDEXED_CHANGELOG_VERSIONS;
+			currentVersion = heading.text.split(" ")[0];
 		}
 
 		if ((heading.level === 2 || heading.level === 3) && withinIndexedVersion) {
-			entries.push({ title: heading.text, href: `${href}#${id}`, page: "Changelog", kind: "section" });
+			// Subsection names repeat across versions ("Features" in 0.2.0 AND
+			// 0.1.0), so the version is part of the label; two identical rows
+			// would be ambiguous to the user and collide in cmdk's value space.
+			const title = heading.level === 3 ? `${heading.text} · ${currentVersion}` : heading.text;
+			entries.push({ title, href: `${href}#${id}`, page: "Changelog", kind: "section" });
 		}
 	}
 
