@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { DOCS_ENTRIES } from "@/lib/docs-nav";
 
 const CHEVRON = {
-	width: 18,
-	height: 18,
+	width: 20,
+	height: 20,
 	viewBox: "0 0 24 24",
 	fill: "none",
 	stroke: "currentColor",
@@ -28,32 +28,34 @@ export function DocsPager() {
 	return (
 		<nav
 			aria-label="Docs pages"
-			className="mt-16 flex items-start justify-between gap-6 border-t border-rule pt-8"
+			className="mt-16 flex items-start justify-between gap-6 border-t border-rule pt-10"
 		>
+			{/* The label sits above the title and shares its left edge, so the
+			    chevron hangs outside the text column on both sides. */}
 			{previous ? (
-				<Link href={previous.href} className="group flex flex-col gap-1">
-					<span className="text-sm text-muted">Previous</span>
-					<span className="flex items-center gap-2 font-medium transition-colors group-hover:text-accent">
-						<svg {...CHEVRON} className="transition-transform group-hover:-translate-x-1">
-							<path d="m15 18-6-6 6-6" />
-						</svg>
-						{previous.label}
+				<Link href={previous.href} className="flex items-center gap-2">
+					<svg {...CHEVRON}>
+						<path d="m15 18-6-6 6-6" />
+					</svg>
+					<span className="flex flex-col items-end">
+						<span className="text-sm text-muted">Previous</span>
+						<span className="font-semibold">{previous.label}</span>
 					</span>
 				</Link>
 			) : (
-				// Holds the right-hand link against the right edge on the first page.
+				// Holds the next link against the right edge on the first page.
 				<span />
 			)}
 
 			{next ? (
-				<Link href={next.href} className="group flex flex-col items-end gap-1 text-right">
-					<span className="text-sm text-muted">Next</span>
-					<span className="flex items-center gap-2 font-medium transition-colors group-hover:text-accent">
-						{next.label}
-						<svg {...CHEVRON} className="transition-transform group-hover:translate-x-1">
-							<path d="m9 18 6-6-6-6" />
-						</svg>
+				<Link href={next.href} className="flex items-center gap-2">
+					<span className="flex flex-col">
+						<span className="text-sm text-muted">Next</span>
+						<span className="font-semibold">{next.label}</span>
 					</span>
+					<svg {...CHEVRON}>
+						<path d="m9 18 6-6-6-6" />
+					</svg>
 				</Link>
 			) : (
 				<span />

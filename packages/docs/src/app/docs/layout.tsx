@@ -11,10 +11,12 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
 					<Sidebar />
 				</div>
 			</aside>
-			<article className="docs-prose min-w-0 max-w-[720px] flex-1 px-6 py-8 pb-24 md:px-10 md:py-12">
-				{children}
+			{/* The pager is a sibling of the prose, not a child: .docs-prose styles
+			    every anchor with an underline, which is not what this navigation is. */}
+			<div className="min-w-0 max-w-[720px] flex-1 px-6 py-8 pb-24 md:px-10 md:py-12">
+				<article className="docs-prose">{children}</article>
 				<DocsPager />
-			</article>
+			</div>
 		</div>
 	);
 }
